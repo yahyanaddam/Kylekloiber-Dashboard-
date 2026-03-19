@@ -1,12 +1,17 @@
 import pandas as pd
 import streamlit as st
 
-data = pd.read_excel("Analytics 2025 (3).xlsx", sheet_name=None)
-youtube = data["You Tube"]#  Views, Subscribers, Impressions, Likes, Unique Viewers. 
-instagram = data["Instagram"] # Views, Followers, Interactions, Likes, Unique Viewers.
-tiktok = data["TikTok"]# Views, Followers, Impressions, Likes, Unique Viewers.
-facebook = data["Facebook"]# Views, Followers, Interactions, Likes, Unique Viewers.
-
+# File uploader & analytics tables .
+new_data = st.file_uploader("Upload your updated data")
+data_og = pd.read_excel("Analytics 2025 (3).xlsx", sheet_name=None)
+if new_data is not None : 
+    df = pd.read_excel(new_data, sheet_name=None)
+else :
+    df = data_og
+youtube = df["You Tube"]#  Views, Subscribers, Impressions, Likes, Unique Viewers. 
+instagram = df["Instagram"] # Views, Followers, Interactions, Likes, Unique Viewers.
+tiktok = df["TikTok"]# Views, Followers, Impressions, Likes, Unique Viewers.
+facebook = df["Facebook"]# Views, Followers, Interactions, Likes, Unique Viewers.
 
 # Title & Col1/Col2
 st.title("Social Media Growth Dashboard")
